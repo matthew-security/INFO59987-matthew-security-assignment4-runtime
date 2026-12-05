@@ -1,7 +1,5 @@
 #!/bin/bash
 # Launch template user_data for Amazon Linux 2023
-# Output goes to /var/log/user-data.log so it's easy to check if something fails
-exec > >(tee /var/log/user-data.log) 2>&1
 
 REPO_URL="https://github.com/matthew-security/INFO59987-matthew-security-assignment4-runtime.git"
 
