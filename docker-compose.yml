@@ -1,3 +1,4 @@
+version: '3.8'
 services:
   books-api:
     build:
@@ -13,7 +14,20 @@ services:
       timeout: 10s
       retries: 3
       start_period: 10s
-    mem_limit: 256m
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+    logging:
+      driver: "awslogs"
+      options:
+        awslogs-region: "us-east-1"
+        awslogs-group: "docker-logs"
+        awslogs-stream: "books-api"
     networks:
       - backend
       - frontend
@@ -32,7 +46,20 @@ services:
       timeout: 10s
       retries: 3
       start_period: 10s
-    mem_limit: 256m
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+    logging:
+      driver: "awslogs"
+      options:
+        awslogs-region: "us-east-1"
+        awslogs-group: "docker-logs"
+        awslogs-stream: "staff-api"
     networks:
       - backend
       - frontend
@@ -51,7 +78,20 @@ services:
       timeout: 10s
       retries: 3
       start_period: 10s
-    mem_limit: 256m
+    deploy:
+      resources:
+        limits:
+          cpus: '0.50'
+          memory: 512M
+        reservations:
+          cpus: '0.25'
+          memory: 256M
+    logging:
+      driver: "awslogs"
+      options:
+        awslogs-region: "us-east-1"
+        awslogs-group: "docker-logs"
+        awslogs-stream: "readers-api"
     networks:
       - backend
       - frontend
@@ -65,7 +105,20 @@ services:
       - MYSQL_PASSWORD=${DB_PASSWORD}
     volumes:
       - db-data:/var/lib/mysql
-    mem_limit: 1g
+    deploy:
+      resources:
+        limits:
+          cpus: '1.00'
+          memory: 1G
+        reservations:
+          cpus: '0.50'
+          memory: 512M
+    logging:
+      driver: "awslogs"
+      options:
+        awslogs-region: "us-east-1"
+        awslogs-group: "docker-logs"
+        awslogs-stream: "db"
     networks:
       - backend
 
@@ -82,6 +135,20 @@ services:
         condition: service_healthy
       readers-api:
         condition: service_healthy
+    deploy:
+      resources:
+        limits:
+          cpus: '0.25'
+          memory: 128M
+        reservations:
+          cpus: '0.10'
+          memory: 64M
+    logging:
+      driver: "awslogs"
+      options:
+        awslogs-region: "us-east-1"
+        awslogs-group: "docker-logs"
+        awslogs-stream: "nginx"
     networks:
       - frontend
 
