@@ -1,0 +1,12 @@
+{
+    "log-driver": "awslogs",
+    "log-opts": {
+        "awslogs-region": "us-east-1",
+        "awslogs-group": "docker-logs",
+        "awslogs-stream": "docker-daemon",
+        "awslogs-create-group": "true"
+    },
+    "userns-remap": "default",
+    "no-new-privileges": true,
+    "selinux-enabled": true
+}
